@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { DownloadTeamButton } from "@/components/app/download-team-button";
 
 export type GridMember = {
   id: string;
@@ -99,6 +100,7 @@ export function SecretaryWorkspace({
           <Users className="h-4 w-4" />
           Roster
         </Link>
+        <DownloadTeamButton />
       </div>
 
       {/* Sheet controls */}

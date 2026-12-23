@@ -2,6 +2,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { fetchAllRows } from "@/lib/pagination";
 import { Card, CardContent } from "@/components/ui/card";
 import { AdminCharts } from "./admin-charts";
+import { DownloadTeamButton } from "@/components/app/download-team-button";
 
 export default async function AdminOverviewPage() {
   const admin = createAdminClient();
@@ -140,6 +141,9 @@ export default async function AdminOverviewPage() {
 
   return (
     <div className="space-y-6">
+      <div className="flex justify-end">
+        <DownloadTeamButton />
+      </div>
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         {cards.map((c) => (
           <Card key={c.label}>

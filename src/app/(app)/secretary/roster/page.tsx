@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RosterTable, UNASSIGNED, type RosterRow } from "./roster-table";
 import { SuggestedUnits } from "./suggested-units";
 import { getSessionRoles } from "@/lib/auth";
+import { DownloadTeamButton } from "@/components/app/download-team-button";
 import { getSubunitSuggestions } from "@/lib/subunit-suggestion-queries";
 import type { MemberStatus } from "@/lib/database.types";
 
@@ -116,7 +117,11 @@ export default async function RosterPage() {
 
   return (
     <div>
-      <PageHeader title="Roster" description="Categorize members and review who's missing service." />
+      <PageHeader
+        title="Roster"
+        description="Categorize members and review who's missing service."
+        action={mayManage ? <DownloadTeamButton /> : undefined}
+      />
 
       {recentlyMissed.length > 0 && (
         <Card className="mb-6">

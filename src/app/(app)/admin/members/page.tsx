@@ -4,6 +4,7 @@ import { getInstructorsMissingWhatsApp } from "../actions";
 import { MembersClient, type AdminMemberRow } from "./members-client";
 import { MissingWhatsAppPanel } from "./missing-whatsapp";
 import type { MemberStatus } from "@/lib/database.types";
+import { DownloadTeamButton } from "@/components/app/download-team-button";
 
 export default async function AdminMembersPage() {
   const admin = createAdminClient();
@@ -49,6 +50,12 @@ export default async function AdminMembersPage() {
 
   return (
     <div>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-[var(--text-muted)]">
+          {rows.length} people. The download has everyone, with contacts, subunits and attendance.
+        </p>
+        <DownloadTeamButton />
+      </div>
       <MissingWhatsAppPanel rows={missingWhatsApp} />
       <MembersClient rows={rows} />
     </div>
